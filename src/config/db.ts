@@ -1,24 +1,30 @@
+
 import pg from "pg";
 import { NODE_ENV } from "./env.js";
 
 const { Pool } = pg;
 
+const databaseUrl = process.env.DATABASE_URL;
+
+if (!databaseUrl) {
+    throw new Error("DATABASE_URL is missing from environment variables");
+}
+
 export const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT) || 5432,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+    connectionString: databaseUrl,
+    ssl: NODE_ENV === "production"
+        ? { rejectUnauthorized: false }
+        : undefined,
 });
 
 pool.on("connect", () => {
-  console.log("Connected to PostgreSQL");
+    console.log("Connected to PostgreSQL");
 });
 
 pool.on("error", (error) => {
-  console.error("Unexpected PostgreSQL pool error:", error);
+    console.error("Unexpected PostgreSQL pool error:", error);
 
-  if (NODE_ENV === "production") {
-    process.exit(1);
-  }
+    if (NODE_ENV === "production") {
+        process.exit(1);
+    }
 });
