@@ -1,10 +1,8 @@
 import { Queue } from "bullmq";
+import bullmqConnection from "../config/bullmq.js";
 
 const deliveryQueue = new Queue("webhook-deliveries", {
-    connection: {
-        host: "localhost",
-        port: 6379
-    }
+    connection:bullmqConnection
 });
 
 type PublishedObj = {

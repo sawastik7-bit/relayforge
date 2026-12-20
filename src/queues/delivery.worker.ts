@@ -34,6 +34,7 @@ import {
     createDeliveryAttempt,
     completeDeliveryAttempt
 } from "../services/deliveryAttempts.service.js";
+import bullmqConnection from "../config/bullmq.js";
 
 
 type DeliveryJobData = {
@@ -342,10 +343,7 @@ const worker = new Worker<DeliveryJobData>(
     },
 
     {
-        connection: {
-            host: "localhost",
-            port: 6379
-        }
+        connection:bullmqConnection
     }
 );
 

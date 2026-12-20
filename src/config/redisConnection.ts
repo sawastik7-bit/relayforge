@@ -1,8 +1,14 @@
 
 import { createClient } from "redis";
 
+const redisUrl = process.env.REDIS_URL;
+
+if (!redisUrl) {
+    throw new Error("REDIS_URL is missing");
+}
+
 const client = createClient({
-    url: "redis://localhost:6380"
+    url: redisUrl
 });
 
 client.on("error", (err) => {
@@ -10,8 +16,10 @@ client.on("error", (err) => {
 });
 
 export async function connectRedis() {
-    await client.connect();
-    console.log("Redis connected successfully");
+    if (!client.isOpen) {
+        await client.connect();
+        console.log("Redis connected successfully");
+    }
 }
 
 export default client;
