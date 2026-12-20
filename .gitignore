@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+frontend/dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+
+# Temporary files
+.tmp/
+.test-token
+
+# Generated TypeScript files
+*.tsbuildinfo
+
+# Logs
+*.log
